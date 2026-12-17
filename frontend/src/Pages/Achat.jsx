@@ -11,6 +11,7 @@ import {
   Plus,
   Trash2,
 } from "lucide-react";
+import { toast } from "react-toastify";
 
 const Achat = () => {
   // Informations générales
@@ -36,10 +37,10 @@ const Achat = () => {
   );
 
   if (loading) {
-    return <p>Chargement...</p>;
+    return <p>Chargement...</p>
   }
   if (error) {
-    return <p>{error.message}</p>;
+    return <p>{error.message}</p>
   }
 
   const resultats = data?.resultat || [];
@@ -66,12 +67,12 @@ const Achat = () => {
       !fournisseur.trim() ||
       !telephone.trim()
     ) {
-      alert("Veuillez remplir tous les champs du matériel.");
+      toast.warning("Veuillez remplir tous les champs du matériel.");
       return;
     }
 
     if (Number(prix_unitaire) <= 0 || Number(quantite) <= 0) {
-      alert("Le prix et la quantité doivent être positifs.");
+      toast.error("Le prix et la quantité doivent être positifs.");
       return;
     }
 
@@ -113,12 +114,12 @@ const Achat = () => {
     e.preventDefault();
 
     if (!demandeId || !dateAchat) {
-      alert("Veuillez sélectionner une demande et une date d'achat.");
+      toast.warning("Veuillez sélectionner une demande et une date d'achat.");
       return;
     }
 
     if (panier.length === 0) {
-      alert("Veuillez ajouter au moins un matériel au panier.");
+      toast.warning("Veuillez ajouter au moins un matériel au panier.");
       return;
     }
 
@@ -150,14 +151,13 @@ const Achat = () => {
         throw new Error(resultat.message);
       }
 
-      alert(resultat.message);
+      toast.success(resultat.message);
 
       setPanier([]);
       setDemandeId("");
       setDateAchat("");
     } catch (error) {
-      console.error(error);
-      alert(error.message);
+      toast.error(error.message);
     }
   };
 

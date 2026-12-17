@@ -15,11 +15,18 @@ import { ChartPie } from "lucide-react";
 const Graphique = () => {
   const { data, loading, error } = useFetch(
     "http://localhost:8000/api/graphique",
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
   );
 
   if (loading) {
     return <p>Chargement...</p>;
   }
+
   if (error) {
     return <p>{error.message}</p>;
   }
@@ -35,14 +42,19 @@ const Graphique = () => {
     "#8E1523",
   ];
 
-  console.log(data.resultat);
-
   return (
-    <div className='shadow-lg shadow-gray-200 border border-gray-300 bg-white rounded px-2 py-5.5'>
+    <div className='shadow-lg shadow-gray-200 border border-gray-300 bg-white rounded-xl px-2 py-5.5'>
+      {/* Titre */}
       <div className='flex gap-2 justify-center items-center font-semibold'>
-        <ChartPie />
-        <h3 className='text-lg text-center'>Répartition par status</h3>
+        <ChartPie size={22} />
+        <h3 className='text-lg text-center'>Répartition par statut</h3>
       </div>
+
+      <div className='my-3'>
+        <hr className='border-gray-300' />
+      </div>
+
+      {/* Graphique */}
       <ResponsiveContainer width='100%' height={300}>
         <PieChart>
           <Pie
@@ -51,7 +63,9 @@ const Graphique = () => {
             nameKey='status'
             cx='50%'
             cy='50%'
-            outerRadius={100}
+            innerRadius={65}
+            outerRadius={105}
+            paddingAngle={3}
             label
           >
             {resultat.map((result, index) => (
@@ -61,8 +75,10 @@ const Graphique = () => {
               />
             ))}
           </Pie>
+
           <Tooltip />
-          <Legend />
+
+          <Legend verticalAlign='bottom' align='center' />
         </PieChart>
       </ResponsiveContainer>
     </div>

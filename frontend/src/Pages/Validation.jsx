@@ -2,6 +2,7 @@
 
 import React from "react";
 import useFetch from "../hooks/useFetch";
+import { toast } from "react-toastify";
 
 function Validation() {
   const { data, loading, error } = useFetch(
@@ -9,14 +10,12 @@ function Validation() {
   );
 
   if (loading) {
-    return <p>Chargement...</p>;
+    return toast.info("Chargement...");
   }
 
   if (error) {
-    return <p>{error.message}</p>;
+    return toast.error(error.message);
   }
-
-  console.log("Résultat: ", data.resultat.resultat);
 
   return (
     <div>

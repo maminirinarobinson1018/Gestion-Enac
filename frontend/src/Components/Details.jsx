@@ -30,10 +30,10 @@ function Details() {
     }
   }, [data]);
   if (loading) {
-    return <p>Chargement... </p>;
+    return toast.info("Chargement...");
   }
   if (error) {
-    return <p>{error.message}</p>;
+    return toast.error(error.message);
   }
 
   const HandleChangeFile = (e) => {
@@ -57,7 +57,7 @@ function Details() {
       !prixU ||
       !fichier
     ) {
-      setMessage(
+      toast.warning(
         "Veuillez remplir tous les champs et sélectionner un fichier.",
       );
       return;
@@ -89,7 +89,7 @@ function Details() {
       console.log(resultat);
       // setMessage(resultat.message);
     } catch (error) {
-      console.error(error.message);
+      toast.error(error.message);
     }
   };
 
@@ -196,7 +196,6 @@ function Details() {
         </div>
         <Button />
       </form>
-      {message && <p className='text-gray-700 text-center'>{message}</p>}
     </div>
   );
 }

@@ -84,4 +84,17 @@ const FiltrerDemande = async (req, res, next) => {
     }
 };
 
-module.exports = { AjouterDemande, AfficherDemande, AfficherDemandeEnAttente, FiltrerDemande };
+const AfficherDeniersDemande = async (req, res, next) => {
+    try {
+        const resultat = await DemandeService.AfficherDeniersDemande();
+
+        return res.status(200).json({
+            success: true,
+            resultat
+        })
+    } catch (error) {
+        next(error)
+    }
+}
+
+module.exports = { AjouterDemande, AfficherDemande, AfficherDemandeEnAttente, FiltrerDemande, AfficherDeniersDemande };

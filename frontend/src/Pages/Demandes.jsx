@@ -4,6 +4,7 @@ import { useState } from "react";
 import useFetch from "../hooks/useFetch";
 import usePost from "../hooks/usePost";
 import { ShoppingCart, Plus, Send, Trash } from "lucide-react";
+import { toast } from "react-toastify";
 
 const Demandes = () => {
   //etat
@@ -39,7 +40,7 @@ const Demandes = () => {
 
   const AjoutPaniers = () => {
     if (!materiel.designation || !materiel.quantite || !materiel.motif)
-      return alert("Veuillez remplir tous les champs du matériel");
+      return toast.warning("Veuillez remplir tous les champs du matériel");
 
     setPaniers([...paniers, materiel]);
 
@@ -61,7 +62,9 @@ const Demandes = () => {
   const HandleSubmit = async (e) => {
     e.preventDefault();
     if (paniers.length === 0)
-      return alert("Veuillez ajouter au moins un matériel dans le panier");
+      return toast.warning(
+        "Veuillez ajouter au moins un matériel dans le panier",
+      );
 
     try {
       const resultat = await postData({
@@ -70,9 +73,7 @@ const Demandes = () => {
         details: paniers,
       });
 
-      console.log(resultat);
-
-      alert(resultat.message);
+      toast.success(resultat.message);
 
       setForm({
         date_demande: "",
@@ -82,7 +83,7 @@ const Demandes = () => {
       setPaniers([]);
       console.log(resultat);
     } catch (error) {
-      console.log(error);
+      console.error(error.message);
     }
   };
 
@@ -95,7 +96,7 @@ const Demandes = () => {
   }
 
   if (error) {
-    return <p>{error.message}</p>;
+    return <p>{error.message} </p>;
   }
 
   return (

@@ -57,7 +57,7 @@ function SideBar() {
     {
       nom: "Déconnexion",
       icon: LogOut,
-      lien: "/deconnection",
+      lien: "/deconnexion",
     },
   ];
 
@@ -85,12 +85,14 @@ function SideBar() {
       <aside
         className={`
           fixed top-0 left-0 z-40
-          min-h-screen w-72
+          h-screen w-72 shrink-0
           bg-[#1B365D] text-sm
-          shadow-xl px-5 py-6
+          shadow-xl px-5 py-6 overflow-y-auto
           transform transition-transform duration-300 ease-in-out
-          lg:translate-x-0 lg:static lg:shadow
           ${show ? "translate-x-0" : "-translate-x-full"}
+
+          lg:sticky lg:top-0 lg:translate-x-0
+          lg:h-screen lg:shadow-none
         `}
       >
         <h3 className='text-white text-2xl font-bold mt-12 lg:mt-0 mb-10'>

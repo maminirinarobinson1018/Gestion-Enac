@@ -135,7 +135,7 @@ const synchroniserEmails = async (userId) => {
         auth
     });
 
-    const emailDirecteur = "nelsonedoaurd134@gmail.com";
+    const emailDirecteur = process.env.DIRECTEUR_EMAIL;
 
     // Récupérer les emails du Directeur
     const response = await gmail.users.messages.list({

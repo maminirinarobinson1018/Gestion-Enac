@@ -54,13 +54,12 @@ const EnvoyerEmail = async (req, res, next) => {
         }
 
         const info = await transporter.sendMail({
-            from: process.env.USER_EMAIL,
-            to: "nelsonedoaurd134@gmail.com",
+            from: process.env.ASSISTANT_EMAIL,
+            to: process.env.DIRECTEUR_EMAIL,
             subject: `[DEMANDE-${demande_id}] Nouvelle Demande `,
             html: `
                <h3>Demande achat matériel informatique</h3>
                 <p>${message}</p>
-                <a href="https://google.com">Cliquez ici pour accepter ou réfuser</a>
             `,
             attachments: fichiers.map((fichier) => ({
                 filename: fichier.originalname,
@@ -71,7 +70,7 @@ const EnvoyerEmail = async (req, res, next) => {
         const demandeAchat = "UPDATE demande_achat SET status = 'en_cours' WHERE id = ?";
         await connection.query(demandeAchat, [demande_id]);
 
-        await ActiviteService.AjouterActivite("Transmission du demande", "trasmission", userId);
+        await ActiviteService.AjouterActivite("Transmission du demande", "transmission", userId);
 
         await connection.commit();
 

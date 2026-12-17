@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { X } from "lucide-react";
 import usePost from "../hooks/usePost";
+import { toast } from "react-toastify";
 
 const Departements = ({ show, setShow }) => {
   const [nom, setNom] = useState("");
@@ -17,7 +18,7 @@ const Departements = ({ show, setShow }) => {
     setMessage("");
 
     if (nom === "") {
-      setMessage("Veuillez remplir le champ");
+      toast.warning("Veuillez remplir le champ");
       return;
     }
 
@@ -25,17 +26,17 @@ const Departements = ({ show, setShow }) => {
       const resultat = await postData({
         nom_departements: nom,
       });
-      setMessage(resultat.message);
+      toast.success(resultat.message);
       setNom("");
     } catch (error) {
-      setMessage(error.message);
+      toast.error(error.message);
     }
   };
 
   return (
-    <div className='shadow w-full px-2 bg-white mx-auto relative top-0 rounded py-3'>
+    <div className='shadow w-full lg:w-1/2 px-2 bg-white mx-auto relative top-0 rounded py-3'>
       <div className='flex justify-end'>
-        <button onClick={() => setShow(!show)}>
+        <button>
           <X className='text-gray-600' />
         </button>
       </div>

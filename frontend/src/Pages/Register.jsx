@@ -12,7 +12,6 @@ function Register() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [departement, setDepartement] = useState("");
-  const [message, setMessage] = useState("");
 
   const { data, loading, error } = useFetch(
     "http://localhost:8000/api/departement",
@@ -26,18 +25,18 @@ function Register() {
   } = usePost("http://localhost:8000/api/register");
 
   if (loading) {
-    return <p className='text-center text-gray-600'>Chargement...</p>;
+    return toast.info("Chargement...");
   }
 
   if (error) {
-    return <p>{error}</p>;
+    return toast.error(error.message);
   }
 
   const HandleSubmit = async (e) => {
     e.preventDefault();
 
     if (!nom || !prenom || !email || !password || !departement) {
-      setMessage("Veuillez remplir tous les champs");
+      toast.warning("Veuillez remplir tous les champs");
       return;
     }
 
@@ -50,14 +49,14 @@ function Register() {
         departement_id: departement,
       });
 
-      setMessage(resultat.message);
+      toast.success(resultat.message);
       setNom("");
       setPrenom("");
       setEmail("");
       setPassword("");
       setDepartement("");
     } catch (error) {
-      setMessage(error.message);
+      toast.error(error.message);
     }
   };
 
@@ -128,7 +127,6 @@ function Register() {
           Mot de passe oublié
         </a>
       </form>
-      {message && <p className='text-center text-gray-600'>{message}</p>}
     </div>
   );
 }

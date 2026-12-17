@@ -148,6 +148,26 @@ const AfficherDemandeEnAttente = async () => {
     return resultat;
 }
 
+const AfficherDeniersDemande = async () => {
+
+    const sql = `
+            SELECT
+                d.id,
+                d.date_demande,
+                d.status,
+                s.nom_departements
+            FROM demande_achat d
+            INNER JOIN Departements s
+                ON d.departement_id = s.id
+            ORDER BY d.date_demande DESC
+            LIMIT 5
+        `;
+
+    const [resultat] = await db.query(sql);
+
+    return resultat;
+}
+
 const FiltrerDemande = async (date_demande, status, page, limit) => {
 
     const offset = (page - 1) * limit;
@@ -241,4 +261,4 @@ const FiltrerDemande = async (date_demande, status, page, limit) => {
         totalPage,
     };
 };
-module.exports = { AjouterDemande, AfficherDemande, AfficherDemandeEnAttente, FiltrerDemande };
+module.exports = { AjouterDemande, AfficherDemande, AfficherDemandeEnAttente, FiltrerDemande, AfficherDeniersDemande };

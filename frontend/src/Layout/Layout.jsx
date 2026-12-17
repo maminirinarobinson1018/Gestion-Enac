@@ -7,11 +7,21 @@ import { Outlet } from "react-router-dom";
 
 const Layout = () => {
   return (
-    <div className='flex flex-col gap-2'>
-      <Header />
-      <div className='flex-1'>
-        <SideBar />
-        <Outlet />
+    <div className='min-h-screen flex bg-gray-100'>
+      {/* Sidebar gauche */}
+      <SideBar />
+
+      {/* Partie droite */}
+      <div className='flex-1 min-w-0 flex flex-col'>
+        {/* Header en haut */}
+        <div className='sticky top-0 z-20'>
+          <Header />
+        </div>
+
+        {/* Contenu principal */}
+        <main className='flex-1 p-4 md:p-6'>
+          <Outlet />
+        </main>
       </div>
     </div>
   );

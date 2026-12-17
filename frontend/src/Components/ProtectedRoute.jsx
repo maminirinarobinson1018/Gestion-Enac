@@ -14,7 +14,7 @@ function ProtectedRoute() {
   try {
     const decodedToken = jwtDecode(token);
 
-    //verifier si le toke est expirés
+    //verifier si le token est expirés
 
     if (decodedToken.exp * 1000 < Date.now()) {
       localStorage.removeItem("token");

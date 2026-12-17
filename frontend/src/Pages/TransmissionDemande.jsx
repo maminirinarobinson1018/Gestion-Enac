@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import useFetch from "../hooks/useFetch";
+import { toast } from "react-toastify";
 
 function TransmissionDemande() {
   const [demandeId, setDemandeId] = useState("");
@@ -25,7 +26,7 @@ function TransmissionDemande() {
     e.preventDefault();
 
     if (!demandeId || !date || !files.length === 0 || !message.trim()) {
-      alert("Veuillez remplir tous les champs");
+      toast.warning("Veuillez remplir tous les champs");
       return;
     }
 
@@ -52,16 +53,19 @@ function TransmissionDemande() {
       console.log(resultat);
 
       if (!response.ok) {
-        setTexto(resultat.message);
+        toast.error(resultat.message);
         return;
       }
 
-      setTexto(resultat.message);
+      toast.success(resultat.message);
       setDate("");
       setMessage("");
       setFiles([]);
     } catch (error) {
-      console.log(error);
+      toast.error(
+        error.message ||
+          "Une erreur s'est produite lors de l'envoi de la demande.",
+      );
     }
   };
 
@@ -110,9 +114,6 @@ function TransmissionDemande() {
           Envoyer un validation
         </button>
       </form>
-      {texto && (
-        <p className='text-center text-gray-700 font-semibold'>{texto}</p>
-      )}
     </div>
   );
 }

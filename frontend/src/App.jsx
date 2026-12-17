@@ -1,12 +1,15 @@
 /** @format */
 
 import React from "react";
-import Navbar from "./Components/Navbar";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import Routers from "./Components/Routers";
 
 function App() {
   return (
     <div className='bg-slate-100 min-h-screen'>
-      <Navbar />
+      <ToastContainer position='top-center' />
+      <Routers />
     </div>
   );
 }
