@@ -6,7 +6,7 @@ import { ShoppingCart, ClipboardList, Send, Activity } from "lucide-react";
 
 function Activites() {
   const { data, loading, error } = useFetch(
-    "http://localhost:8000/api/activite",
+    "https://gestion-enac-1.onrender.com/api/activite",
     {
       method: "GET",
       headers: {

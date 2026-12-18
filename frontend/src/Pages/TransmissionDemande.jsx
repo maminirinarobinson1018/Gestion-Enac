@@ -12,7 +12,7 @@ function TransmissionDemande() {
   const [texto, setTexto] = useState("");
 
   const { data, loading, error } = useFetch(
-    "http://localhost:8000/api/demande/attente",
+    "https://gestion-enac-1.onrender.com/api/demande/attente",
   );
 
   const demandes = data?.resultat || [];

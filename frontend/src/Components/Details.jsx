@@ -21,7 +21,7 @@ function Details() {
   //fetch demande
 
   const { data, loading, error } = useFetch(
-    "http://localhost:8000/api/demande",
+    "https://gestion-enac-1.onrender.com/api/demande",
   );
   useEffect(() => {
     if (data && data.result) {
@@ -76,10 +76,13 @@ function Details() {
     formData.append("fichier", fichier);
 
     try {
-      const response = await fetch("http://localhost:8000/api/details", {
-        method: "POST",
-        body: formData,
-      });
+      const response = await fetch(
+        "https://gestion-enac-1.onrender.com/api/details",
+        {
+          method: "POST",
+          body: formData,
+        },
+      );
 
       if (!response.ok) {
         throw new Error("Erreur lors de l'ajout du détail d'achat");

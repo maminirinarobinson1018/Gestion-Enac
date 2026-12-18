@@ -33,14 +33,14 @@ const Achat = () => {
   //demande validé
 
   const { data, loading, error } = useFetch(
-    "http://localhost:8000/api/demande/valide",
+    "https://gestion-enac-1.onrender.com/api/demande/valide",
   );
 
   if (loading) {
-    return <p>Chargement...</p>
+    return <p>Chargement...</p>;
   }
   if (error) {
-    return <p>{error.message}</p>
+    return <p>{error.message}</p>;
   }
 
   const resultats = data?.resultat || [];

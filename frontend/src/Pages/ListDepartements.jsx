@@ -11,7 +11,9 @@ const ListDepartements = () => {
 
   const AfficherDepartement = async () => {
     try {
-      const response = await fetch("http://localhost:8000/api/departement");
+      const response = await fetch(
+        "https://gestion-enac-1.onrender.com/api/departement",
+      );
       const data = await response.json();
 
       console.log(data.resultat);
