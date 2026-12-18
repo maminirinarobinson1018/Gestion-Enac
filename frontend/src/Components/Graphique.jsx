@@ -14,7 +14,7 @@ import { ChartPie } from "lucide-react";
 
 const Graphique = () => {
   const { data, loading, error } = useFetch(
-    "http://localhost:8000/api/graphique",
+    " https://gestion-enac.onrender.com/api/graphique",
     {
       method: "GET",
       headers: {

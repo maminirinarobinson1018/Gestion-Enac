@@ -10,7 +10,7 @@ function ListeAchat() {
   const limit = 3;
 
   const { data, loading, error } = useFetch(
-    `https://gestion-enac-1.onrender.com/api/achat?page=${page}&limit=${limit}`,
+    `https://gestion-enac.onrender.com/api/achat?page=${page}&limit=${limit}`,
   );
 
   console.log(data);

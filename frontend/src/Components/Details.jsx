@@ -77,7 +77,7 @@ function Details() {
 
     try {
       const response = await fetch(
-        "https://gestion-enac-1.onrender.com/api/details",
+        "https://gestion-enac.onrender.com/api/details",
         {
           method: "POST",
           body: formData,

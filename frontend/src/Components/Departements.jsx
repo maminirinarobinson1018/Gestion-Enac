@@ -10,7 +10,7 @@ const Departements = ({ show, setShow }) => {
   const [message, setMessage] = useState("");
 
   const { postData, data, loading, error } = usePost(
-    "https://gestion-enac-1.onrender.com/api/departement",
+    "https://gestion-enac.onrender.com/api/departement",
   );
 
   const HandleSubmit = async (e) => {

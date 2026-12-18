@@ -22,7 +22,7 @@ function Register() {
     data: registerData,
     loading: registerLoading,
     error: registerError,
-  } = usePost("https://gestion-enac-1.onrender.com/api/register");
+  } = usePost("https://gestion-enac.onrender.com/api/register");
 
   if (loading) {
     return toast.info("Chargement...");

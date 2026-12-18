@@ -12,7 +12,7 @@ import {
 
 const Cards = () => {
   const { data, loading, error } = useFetch(
-    "https://gestion-enac-1.onrender.com/api/dashboard",
+    "https://gestion-enac.onrender.com/api/dashboard",
     {
       method: "GET",
       headers: {

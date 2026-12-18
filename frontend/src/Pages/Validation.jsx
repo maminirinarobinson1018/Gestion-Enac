@@ -6,7 +6,7 @@ import { toast } from "react-toastify";
 
 function Validation() {
   const { data, loading, error } = useFetch(
-    "https://gestion-enac-1.onrender.com/api/transmettre",
+    "https://gestion-enac.onrender.com/api/transmettre",
   );
 
   if (loading) {

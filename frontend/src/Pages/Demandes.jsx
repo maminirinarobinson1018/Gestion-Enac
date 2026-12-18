@@ -52,11 +52,11 @@ const Demandes = () => {
   };
 
   const { data, loading, error } = useFetch(
-    "https://gestion-enac-1.onrender.com/api/departement",
+    "https://gestion-enac.onrender.com/api/departement",
   );
 
   const { postData, postLoading, postError } = usePost(
-    "https://gestion-enac-1.onrender.com/api/demande",
+    "https://gestion-enac.onrender.com/api/demande",
   );
 
   const HandleSubmit = async (e) => {

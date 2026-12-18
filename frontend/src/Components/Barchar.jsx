@@ -15,7 +15,7 @@ import { ChartLine } from "lucide-react";
 
 function Barchar() {
   const { data, loading, error } = useFetch(
-    "https://gestion-enac-1.onrender.com/api/demandeParDepartement",
+    "https://gestion-enac.onrender.com/api/demandeParDepartement",
   );
 
   const donnees = data?.resultat || [];

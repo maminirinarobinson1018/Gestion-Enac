@@ -12,7 +12,7 @@ const ListDepartements = () => {
   const AfficherDepartement = async () => {
     try {
       const response = await fetch(
-        "https://gestion-enac-1.onrender.com/api/departement",
+        "https://gestion-enac.onrender.com/api/departement",
       );
       const data = await response.json();
 
