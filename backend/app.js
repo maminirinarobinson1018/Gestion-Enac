@@ -12,7 +12,9 @@ const path = require("path");
 const pool = require("./Config/db");
 const synchroniserEmails = require("./Service/gmail.service");
 
-app.use(cors());
+app.use(cors({
+    origin: process.env.FRONTEND_URL
+}));
 app.use(express.json());
 
 // Routes
@@ -27,7 +29,7 @@ const dashboardRoute = require("./routes/dashboard.routes");
 const demandeParDepartements = require("./routes/DemandeFilter.routes");
 const activiteRoutes = require("./routes/activite.routes");
 
-// app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 app.use("/api", departementRoutes);
 app.use("/api", authRoutes);
